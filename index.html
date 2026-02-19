@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Сайт психолога</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+    :root {
+      --paper: url('assets/paper_bg_2048.png');
+      --ink: #161616;
+      --muted: #535353;
+      --line: rgba(22, 22, 22, 0.18);
+      --nav-h: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: 'Manrope', 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      background: #ece7de;
+      overflow-x: hidden;
+    }
+
+    .paper-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: var(--paper);
+      background-size: cover;
+      background-position: center;
+      filter: contrast(1.02) saturate(1.01);
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      background: rgba(236, 231, 222, 0.74);
+      backdrop-filter: blur(6px);
+    }
+
+    .menu {
+      width: calc(100% - 16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      line-height: 1;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.45);
+      transition: 0.16s ease;
+    }
+
+    .menu a.active {
+      color: #fff;
+      background: #1a1a1a;
+      border-color: #1a1a1a;
+    }
+
+    main {
+      padding-top: 0;
+    }
+
+    .screen {
+      width: 100%;
+      min-height: calc(100vh - var(--nav-h));
+      padding: clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-margin-top: calc(var(--nav-h) + 10px);
+    }
+
+    .screen-content {
+      width: min(1320px, 100%);
+    }
+
+    .screen-kicker {
+      margin: 0 0 14px;
+      font-size: 12px;
+      line-height: 1.15;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .screen-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 6.8vw, 110px);
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      text-wrap: pretty;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: manual;
+      max-width: 16ch;
+    }
+
+    .screen-text {
+      margin: 16px 0 0;
+      font-size: clamp(17px, 1.6vw, 24px);
+      line-height: 1.5;
+      letter-spacing: 0.005em;
+      color: #2b2b2b;
+      max-width: 42ch;
+      text-wrap: pretty;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: manual;
+    }
+
+    .section-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(18px, 2vw, 34px);
+      width: min(1320px, 100%);
+      align-items: end;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 38ch;
+      justify-self: start;
+    }
+
+    .bullet-list {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: #2e2e2e;
+      font-size: clamp(16px, 1.2vw, 20px);
+      line-height: 1.46;
+      max-width: 42ch;
+    }
+
+    .faq-list {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      max-width: 62ch;
+    }
+
+    .faq-list li {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .faq-list h3 {
+      margin: 0 0 7px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(26px, 2.2vw, 38px);
+      line-height: 1;
+      text-wrap: pretty;
+    }
+
+    .faq-list p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.02vw, 18px);
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .contacts-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contacts-links a {
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 15px;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.38);
+      transition: 0.16s ease;
+    }
+
+    .contacts-links a:hover {
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-scroll {
+      height: 420vh;
+      position: relative;
+      scroll-margin-top: calc(var(--nav-h) + 10px);
+    }
+
+    .intro-stage {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: clamp(20px, 4vw, 54px);
+    }
+
+    .intro-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(90% 60% at 50% 50%, rgba(255,255,255,0.10), rgba(255,255,255,0));
+    }
+
+    .storm-wrap {
+      position: relative;
+      width: min(1260px, 100%);
+      height: min(74vh, 620px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .storm-target {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .storm-target-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 0.5em, 36px);
+      flex-wrap: wrap;
+      text-align: center;
+      font-family: 'Manrope', 'Segoe UI', Arial, sans-serif;
+      font-weight: 800;
+      font-size: clamp(30px, 6.8vw, 112px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: #161616;
+      user-select: none;
+      text-wrap: pretty;
+      max-width: 16ch;
+      margin: 0 auto;
+    }
+
+    .target-word {
+      display: inline-block;
+    }
+
+    .storm-particles {
+      position: absolute;
+      inset: 0;
+      isolation: isolate;
+      z-index: 2;
+    }
+
+    .storm-word {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate3d(0, 0, 0);
+      transform-origin: center;
+      font-family: 'Manrope', 'Segoe UI', Arial, sans-serif;
+      font-weight: 800;
+      font-size: clamp(30px, 6.8vw, 112px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #161616;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      will-change: transform, opacity;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .video-scroll {
+      height: 340vh;
+      position: relative;
+      scroll-margin-top: calc(var(--nav-h) + 10px);
+    }
+
+    .video-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 0 0 clamp(18px, 4vh, 44px);
+      overflow: hidden;
+    }
+
+    .video-frame-wrap {
+      width: 100vw;
+      max-width: 100vw;
+      aspect-ratio: 1920 / 1072;
+      display: grid;
+      place-items: center;
+    }
+
+    .video-frame-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      filter: none;
+      mix-blend-mode: normal;
+      background: transparent;
+    }
+
+    .support-screen {
+      min-height: 0;
+      padding-top: 0;
+    }
+
+    .content-scene-scroll {
+      height: 320vh;
+      position: relative;
+      scroll-margin-top: calc(var(--nav-h) + 10px);
+    }
+
+    .content-scene-stage {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: clamp(20px, 4vw, 56px);
+      overflow: hidden;
+    }
+
+    .scene-content {
+      width: min(1320px, 100%);
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.985);
+      will-change: opacity, transform;
+    }
+
+    .support-layout {
+      width: min(1240px, 100%);
+      display: grid;
+      grid-template-columns: 1fr minmax(280px, 0.7fr);
+      gap: clamp(22px, 3vw, 58px);
+      align-items: center;
+    }
+
+    .support-content {
+      text-align: left;
+    }
+
+    .support-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(44px, 8vw, 126px);
+      line-height: 0.92;
+      letter-spacing: -0.012em;
+      color: #1a1a1a;
+      text-wrap: balance;
+    }
+
+    .support-subtitle {
+      margin: 18px 0 0;
+      max-width: 36ch;
+      font-size: clamp(17px, 1.5vw, 24px);
+      line-height: 1.45;
+      color: #333;
+      text-wrap: pretty;
+    }
+
+    .support-visual-rail {
+      min-height: min(54vh, 560px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .runtime-visual-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 62;
+      pointer-events: none;
+    }
+
+    .runtime-visual {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    .runtime-visual img,
+    .runtime-visual video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      background: transparent;
+    }
+
+    @media (max-width: 920px) {
+      .menu {
+        justify-content: flex-start;
+      }
+
+      .section-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .section-note {
+        font-size: 13px;
+      }
+
+      .intro-scroll {
+        height: 520vh;
+      }
+
+      .video-scroll {
+        height: 440vh;
+      }
+
+      .content-scene-scroll {
+        height: 380vh;
+      }
+
+      .support-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .support-content {
+        text-align: center;
+      }
+
+      .support-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .support-visual-rail {
+        min-height: 42vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-bg" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <nav class="menu" aria-label="Навигация по разделам">
+      <a href="#story-video" data-nav>Знакомство</a>
+      <a href="#intro" data-nav>Мысли</a>
+      <a href="#services" data-nav>С чем работаю</a>
+      <a href="#process" data-nav>Как проходит</a>
+      <a href="#about" data-nav>Обо мне</a>
+      <a href="#faq" data-nav>FAQ</a>
+      <a href="#contacts" data-nav>Контакты</a>
+    </nav>
+  </header>
+  <div class="runtime-visual-layer" id="runtimeVisualLayer" aria-hidden="true"></div>
+
+  <main>
+    <section class="video-scroll" id="story-video" data-section="story-video">
+      <div class="video-stage">
+        <div class="video-frame-wrap">
+          <img
+            id="scrollVideoFrame"
+            src="assets/video/intro_2241_alpha_frames/frame_0001.png"
+            alt="Видео-сцена"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-scroll" id="intro" data-section="intro">
+      <div class="intro-stage">
+        <div class="storm-wrap" id="stormWrap">
+          <div class="storm-target" id="stormTarget" aria-hidden="true">
+            <div class="storm-target-line" id="stormTargetLine"></div>
+          </div>
+          <div class="storm-particles" id="stormParticles" aria-label="Привет. Похоже на твои мысли?"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-scene-scroll support-screen" id="support" data-section="support">
+      <div class="content-scene-stage">
+        <div class="support-layout scene-content" data-scene-content>
+          <div class="support-content">
+            <h2 class="support-title" data-orphans>Ты не один.<br>Давай соберем мысли вместе.</h2>
+            <p class="support-subtitle" data-orphans>Без шума и перегруза. Спокойно, шаг за шагом.</p>
+          </div>
+          <div class="support-visual-rail" id="supportVisualRail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-scene-scroll" id="services" data-section="services">
+      <div class="content-scene-stage">
+        <div class="section-layout scene-content" data-scene-content>
+          <div>
+            <h2 class="screen-title" data-orphans>С чем я работаю</h2>
+            <p class="screen-text" data-orphans>Здесь начинается спокойный и понятный разговор: без давления, с ясной структурой и нормальным человеческим языком.</p>
+            <ul class="bullet-list" data-orphans-list>
+              <li>Тревога, панические состояния, постоянное внутреннее напряжение.</li>
+              <li>Личные границы, сложность говорить «нет», страх конфликтов.</li>
+              <li>Отношения, повторяющиеся сценарии, эмоциональная зависимость.</li>
+              <li>Самооценка, внутренний критик, чувство стыда и вины.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-scene-scroll" id="process" data-section="process">
+      <div class="content-scene-stage">
+        <div class="section-layout scene-content" data-scene-content>
+          <div>
+            <h2 class="screen-title" data-orphans>Как проходит работа</h2>
+            <p class="screen-text" data-orphans>Пошагово и прозрачно: от первого сообщения до устойчивых изменений.</p>
+            <ul class="bullet-list" data-orphans-list>
+              <li>Короткое знакомство и формулировка запроса.</li>
+              <li>Первая консультация и определение опорных точек.</li>
+              <li>План работы в удобном ритме.</li>
+              <li>Регулярная поддержка и фиксация прогресса.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-scene-scroll" id="about" data-section="about">
+      <div class="content-scene-stage">
+        <div class="section-layout scene-content" data-scene-content>
+          <div>
+            <h2 class="screen-title" data-orphans>Обо мне</h2>
+            <p class="screen-text" data-orphans>Блок про опыт, подход и профессиональные ориентиры. Он должен дать ощущение надёжности и живого контакта.</p>
+            <ul class="bullet-list" data-orphans-list>
+              <li>Практический опыт и основные категории запросов.</li>
+              <li>Образование и дополнительная подготовка.</li>
+              <li>Регулярные супервизии и профессиональная этика.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="faq" data-section="faq">
+      <div class="screen-content reveal" data-reveal>
+        <h2 class="screen-title" data-orphans>FAQ</h2>
+        <ul class="faq-list">
+          <li>
+            <h3 data-orphans>Сколько длится одна сессия?</h3>
+            <p data-orphans>Здесь будет конкретная длительность и формат встречи.</p>
+          </li>
+          <li>
+            <h3 data-orphans>Онлайн или офлайн?</h3>
+            <p data-orphans>Укажем все доступные форматы работы.</p>
+          </li>
+          <li>
+            <h3 data-orphans>Как часто встречаемся?</h3>
+            <p data-orphans>Опишем рекомендуемый ритм и как он подбирается.</p>
+          </li>
+          <li>
+            <h3 data-orphans>Сколько нужно сессий?</h3>
+            <p data-orphans>Объясним, от чего зависит длительность процесса.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="screen" id="contacts" data-section="contacts">
+      <div class="screen-content reveal" data-reveal>
+        <h2 class="screen-title" data-orphans>Контакты и запись</h2>
+        <p class="screen-text" data-orphans>Финальный шаг: один понятный CTA и удобный канал связи.</p>
+        <div class="contacts-links">
+          <a href="https://t.me/OliaZhukova" target="_blank" rel="noopener">Telegram</a>
+          <a href="mailto:net-graf@mail.ru">Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const query = new URLSearchParams(window.location.search);
+    const isCoordinatorPreview = query.get('coordinator') === '1';
+    const forcedMode = query.get('mode');
+    const previewMode = forcedMode === 'mobile' || forcedMode === 'desktop' ? forcedMode : null;
+
+    const navLinks = [...document.querySelectorAll('[data-nav]')];
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    const runtimeVisualLayer = document.getElementById('runtimeVisualLayer');
+    const contentSceneSections = ['support', 'services', 'process', 'about']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const contentSceneProgress = new Map();
+    let activeSectionId = sections[0]?.id || '';
+    let activeVisualSectionId = '';
+    let visualLayoutData = null;
+
+    function pickVisualCoords(visual) {
+      const isMobile = previewMode ? previewMode === 'mobile' : window.matchMedia('(max-width: 920px)').matches;
+      const mobile = visual.mobile || visual.desktop;
+      const desktop = visual.desktop || visual.mobile;
+      return isMobile ? mobile : desktop;
+    }
+
+    function sceneMotion(progress) {
+      const enter = smoothStep(0.06, 0.24, progress);
+      const exit = smoothStep(0.74, 0.94, progress);
+      const hold = clamp(enter * (1 - exit), 0, 1);
+      const y = (1 - enter) * 38 - exit * 44;
+      const scale = 0.985 + hold * 0.015;
+      return { opacity: hold, y, scale };
+    }
+
+    function getLayoutSectionDef(sectionId) {
+      if (!visualLayoutData || !Array.isArray(visualLayoutData.sections)) return null;
+      return visualLayoutData.sections.find((section) => section.id === sectionId) || null;
+    }
+
+    function getAnchorCenterPct(sectionId) {
+      const sectionDef = getLayoutSectionDef(sectionId);
+      if (!sectionDef) return null;
+      const node = (sectionDef.textSelector && document.querySelector(sectionDef.textSelector))
+        || document.getElementById(sectionDef.id || sectionId);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      return {
+        x: ((rect.left + rect.width / 2) / vw) * 100,
+        y: ((rect.top + rect.height / 2) / vh) * 100
+      };
+    }
+
+    function getTextBoxCenterPct(sectionId) {
+      const sectionDef = getLayoutSectionDef(sectionId);
+      if (!sectionDef || !sectionDef.textBox) return null;
+      const box = pickVisualCoords(sectionDef.textBox);
+      if (!box) return null;
+      const x = Number(box.x);
+      const y = Number(box.y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      return { x, y };
+    }
+
+    function createRuntimeVisualNode(visual, sceneId, motion) {
+      const coords = pickVisualCoords(visual);
+      if (!coords) return null;
+      let x = Number(coords.x) || 0;
+      let y = Number(coords.y) || 0;
+      const anchorCenter = getTextBoxCenterPct(sceneId) || getAnchorCenterPct(sceneId);
+      if (visual.bindToText && anchorCenter && visual.textOffset) {
+        const dxPct = Number(visual.textOffset.dxPct);
+        const dyPct = Number(visual.textOffset.dyPct);
+        if (Number.isFinite(dxPct)) x = anchorCenter.x + dxPct;
+        if (Number.isFinite(dyPct)) y = anchorCenter.y + dyPct;
+      }
+
+      const node = document.createElement('div');
+      node.className = 'runtime-visual';
+      node.style.left = `${x}%`;
+      node.style.top = `${y}%`;
+      node.style.width = `${Number(coords.w) || 0}%`;
+      node.style.height = `${Number(coords.h) || 0}%`;
+      node.style.zIndex = String(Number(coords.z ?? visual.z ?? 1) || 1);
+      const rotate = Number(coords.rotate ?? visual.rotate ?? 0) || 0;
+      const visualShiftY = motion.y * 0.5;
+      const visualScale = 0.96 + motion.opacity * 0.04;
+      node.style.opacity = String((Number(visual.opacity ?? 1) || 1) * motion.opacity);
+      node.style.transform = `translate(-50%, calc(-50% + ${visualShiftY}px)) rotate(${rotate}deg) scale(${visualScale.toFixed(4)})`;
+
+      const file = visual.file || '';
+      if (!file) return null;
+      if (file.toLowerCase().endsWith('.mp4')) {
+        const video = document.createElement('video');
+        video.src = encodeURI(file);
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        node.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = encodeURI(file);
+        img.alt = visual.name || '';
+        node.appendChild(img);
+      }
+      return node;
+    }
+
+    function renderRuntimeVisuals() {
+      if (!runtimeVisualLayer) return;
+      runtimeVisualLayer.textContent = '';
+      if (!visualLayoutData) return;
+      let sceneId = activeVisualSectionId;
+      if (!sceneId) {
+        const hasInActive = (visualLayoutData.visuals || []).some(
+          (visual) => visual.visible !== false && visual.sectionId === activeSectionId && visual.file
+        );
+        if (hasInActive) sceneId = activeSectionId;
+      }
+      if (!sceneId) return;
+
+      const sceneProgress = contentSceneProgress.has(sceneId)
+        ? contentSceneProgress.get(sceneId)
+        : 0.5;
+      const motion = sceneMotion(sceneProgress);
+      if (motion.opacity < 0.02) return;
+
+      const visuals = (visualLayoutData.visuals || [])
+        .filter((visual) => visual.visible !== false && visual.sectionId === sceneId && visual.file)
+        .sort((a, b) => {
+          const za = Number((pickVisualCoords(a) || {}).z ?? a.z ?? 1) || 1;
+          const zb = Number((pickVisualCoords(b) || {}).z ?? b.z ?? 1) || 1;
+          return za - zb;
+        });
+      visuals.forEach((visual) => {
+        const node = createRuntimeVisualNode(visual, sceneId, motion);
+        if (node) runtimeVisualLayer.appendChild(node);
+      });
+    }
+
+    async function initRuntimeVisuals() {
+      if (isCoordinatorPreview) return;
+      try {
+        const response = await fetch('visual_layout.coordinator.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        visualLayoutData = await response.json();
+        requestRender();
+      } catch (err) {
+        console.warn('Failed to load visual layout:', err);
+      }
+    }
+
+    function setActive(id) {
+      activeSectionId = id;
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', isActive);
+      });
+    }
+
+    function updateActiveByViewport() {
+      if (!sections.length) return;
+      const viewportCenter = window.innerHeight * 0.5;
+      let bestId = sections[0].id;
+      let bestDistance = Number.POSITIVE_INFINITY;
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const center = rect.top + rect.height / 2;
+        const distance = Math.abs(center - viewportCenter);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestId = section.id;
+        }
+      });
+
+      if (bestId !== activeSectionId) setActive(bestId);
+    }
+
+    if (sections[0]) setActive(sections[0].id);
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-in');
+        });
+      },
+      { threshold: 0.22 }
+    );
+
+    document.querySelectorAll('[data-reveal]').forEach((node) => revealObserver.observe(node));
+
+    function fixOrphans(text) {
+      const normalized = text.replace(/\s+/g, ' ').trim();
+      return normalized
+        .replace(/(^|[\s(«„“"])([А-Яа-яЁёA-Za-z])\s+(?=\S)/g, '$1$2\u00A0')
+        .replace(/\s+([,.:;!?])/g, '$1')
+        .replace(/\s([—–-])\s/g, '\u00A0$1 ');
+    }
+
+    document.querySelectorAll('[data-orphans]').forEach((node) => {
+      node.textContent = fixOrphans(node.textContent || '');
+    });
+
+    document.querySelectorAll('[data-orphans-list] li').forEach((node) => {
+      node.textContent = fixOrphans(node.textContent || '');
+    });
+
+    const intro = document.getElementById('intro');
+    const stormWrap = document.getElementById('stormWrap');
+    const stormTarget = document.getElementById('stormTarget');
+    const stormTargetLine = document.getElementById('stormTargetLine');
+    const stormParticles = document.getElementById('stormParticles');
+    const scrollVideoSection = document.getElementById('story-video');
+    const scrollVideoFrame = document.getElementById('scrollVideoFrame');
+
+    const phraseWords = ['Привет.', 'Похоже', 'на', 'твои', 'мысли?'];
+    let particles = [];
+    let scrollVideoFrameCount = 69;
+    let currentScrollVideoFrame = -1;
+    let renderQueued = false;
+    let videoTargetProgress = 1;
+    let videoCurrentProgress = 1;
+    let videoFrameRequest = 0;
+    let videoLastTs = 0;
+    const VIDEO_PROGRESS_SPEED = 0.2;
+
+    function clamp(v, min, max) {
+      return Math.min(max, Math.max(min, v));
+    }
+
+    function easeInOut(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothStep(edge0, edge1, x) {
+      const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    function randomPoint(w, h, pad) {
+      return {
+        x: pad + Math.random() * Math.max(1, w - pad * 2),
+        y: pad + Math.random() * Math.max(1, h - pad * 2)
+      };
+    }
+
+    function buildStorm() {
+      stormTargetLine.textContent = '';
+      stormParticles.textContent = '';
+
+      phraseWords.forEach((word) => {
+        const span = document.createElement('span');
+        span.className = 'target-word';
+        span.textContent = word;
+        stormTargetLine.appendChild(span);
+      });
+
+      const stageRect = stormWrap.getBoundingClientRect();
+      const targetWords = [...stormTargetLine.querySelectorAll('.target-word')];
+
+      particles = phraseWords.map((word, idx) => {
+        const node = document.createElement('span');
+        node.className = 'storm-word';
+        node.textContent = word;
+        stormParticles.appendChild(node);
+
+        const tRect = targetWords[idx].getBoundingClientRect();
+        const target = {
+          x: tRect.left - stageRect.left,
+          y: tRect.top - stageRect.top
+        };
+
+        const start = randomPoint(stageRect.width, stageRect.height, 16);
+        const end = randomPoint(stageRect.width, stageRect.height, 18);
+
+        return {
+          node,
+          target,
+          start,
+          end,
+          phase: Math.random() * Math.PI * 2,
+          startRot: -100 + Math.random() * 200,
+          endRot: -70 + Math.random() * 140
+        };
+      });
+    }
+
+    function measureTargetsOnly() {
+      const stageRect = stormWrap.getBoundingClientRect();
+      const targetWords = [...stormTargetLine.querySelectorAll('.target-word')];
+
+      particles.forEach((p, idx) => {
+        const tRect = targetWords[idx].getBoundingClientRect();
+        p.target = {
+          x: tRect.left - stageRect.left,
+          y: tRect.top - stageRect.top
+        };
+      });
+    }
+
+    function introProgress() {
+      const start = intro.offsetTop;
+      const end = start + intro.offsetHeight - window.innerHeight;
+      if (end <= start) return 0;
+      return clamp((window.scrollY - start) / (end - start), 0, 1);
+    }
+
+    function sectionProgress(section) {
+      const start = section.offsetTop;
+      const end = start + section.offsetHeight - window.innerHeight;
+      if (end <= start) return 0;
+      return clamp((window.scrollY - start) / (end - start), 0, 1);
+    }
+
+    function updateContentScenes() {
+      let bestSectionId = '';
+      let bestOpacity = 0;
+
+      contentSceneSections.forEach((section) => {
+        const progress = sectionProgress(section);
+        contentSceneProgress.set(section.id, progress);
+        const content = section.querySelector('[data-scene-content]');
+        if (!content) return;
+        const motion = sceneMotion(progress);
+        content.style.opacity = motion.opacity.toFixed(4);
+        content.style.transform = `translate3d(0, ${motion.y.toFixed(2)}px, 0) scale(${motion.scale.toFixed(4)})`;
+        content.style.pointerEvents = motion.opacity > 0.08 ? 'auto' : 'none';
+
+        if (motion.opacity > bestOpacity) {
+          bestOpacity = motion.opacity;
+          bestSectionId = section.id;
+        }
+      });
+
+      activeVisualSectionId = bestOpacity > 0.02 ? bestSectionId : '';
+    }
+
+    function scrollVideoFramePath(index) {
+      const n = String(index + 1).padStart(4, '0');
+      return `assets/video/intro_2241_alpha_frames/frame_${n}.png`;
+    }
+
+    function setScrollVideoFrame(index) {
+      const safe = Math.round(clamp(index, 0, scrollVideoFrameCount - 1));
+      if (safe === currentScrollVideoFrame) return;
+      currentScrollVideoFrame = safe;
+      scrollVideoFrame.src = scrollVideoFramePath(safe);
+    }
+
+    function preloadScrollVideoFrames() {
+      const preloadCount = Math.min(18, scrollVideoFrameCount);
+      for (let i = 0; i < preloadCount; i += 1) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = scrollVideoFramePath(i);
+      }
+      const tail = new Image();
+      tail.decoding = 'async';
+      tail.src = scrollVideoFramePath(scrollVideoFrameCount - 1);
+    }
+
+    function updateVideoTargetFromScroll() {
+      if (!scrollVideoSection) return;
+      videoTargetProgress = 1 - sectionProgress(scrollVideoSection);
+    }
+
+    function renderScrollVideoByProgress(progress) {
+      if (!scrollVideoFrameCount) return;
+      const frame = Math.round(clamp(progress, 0, 1) * (scrollVideoFrameCount - 1));
+      setScrollVideoFrame(frame);
+    }
+
+    function tickVideo(now) {
+      if (!videoLastTs) videoLastTs = now;
+      const dt = Math.min(0.06, Math.max(0.001, (now - videoLastTs) / 1000));
+      videoLastTs = now;
+
+      const diff = videoTargetProgress - videoCurrentProgress;
+      const maxStep = VIDEO_PROGRESS_SPEED * dt;
+
+      if (Math.abs(diff) <= maxStep) {
+        videoCurrentProgress = videoTargetProgress;
+      } else {
+        videoCurrentProgress += Math.sign(diff) * maxStep;
+      }
+
+      renderScrollVideoByProgress(videoCurrentProgress);
+
+      if (Math.abs(videoTargetProgress - videoCurrentProgress) > 0.0005) {
+        videoFrameRequest = requestAnimationFrame(tickVideo);
+      } else {
+        videoFrameRequest = 0;
+        videoLastTs = 0;
+      }
+    }
+
+    function ensureVideoTicker() {
+      if (videoFrameRequest) return;
+      videoFrameRequest = requestAnimationFrame(tickVideo);
+    }
+
+    function renderStorm(progress) {
+      if (!particles.length) return;
+      const stageRect = stormWrap.getBoundingClientRect();
+      const upShift = smoothStep(0.62, 1, progress) * stageRect.height * 1.12;
+
+      particles.forEach((p) => {
+        let x = p.start.x;
+        let y = p.start.y;
+        let rot = p.startRot;
+        let opacity = 1;
+
+        if (progress < 0.28) {
+          const t = progress / 0.28;
+          const amp = 38 - 10 * t;
+          x = p.start.x + Math.sin(progress * 16 + p.phase) * amp + Math.cos(progress * 11 + p.phase) * 10;
+          y = p.start.y + Math.cos(progress * 17 + p.phase) * amp;
+          rot = p.startRot + Math.sin(progress * 18 + p.phase) * 20;
+        } else if (progress < 0.48) {
+          const t = easeInOut((progress - 0.28) / 0.2);
+          const jitter = (1 - t) * 8;
+          x = p.start.x + (p.target.x - p.start.x) * t + Math.sin(progress * 30 + p.phase) * jitter;
+          y = p.start.y + (p.target.y - p.start.y) * t + Math.cos(progress * 30 + p.phase) * jitter;
+          rot = p.startRot * (1 - t);
+        } else if (progress < 0.66) {
+          x = p.target.x + Math.sin(progress * 12 + p.phase) * 1.2;
+          y = p.target.y + Math.cos(progress * 12 + p.phase) * 1.2;
+          rot = 0;
+        } else if (progress < 0.86) {
+          const t = easeInOut((progress - 0.66) / 0.2);
+          x = p.target.x + (p.end.x - p.target.x) * t;
+          y = p.target.y + (p.end.y - p.target.y) * t;
+          rot = p.endRot * t;
+        } else {
+          x = p.end.x + Math.sin(progress * 9 + p.phase) * 4;
+          y = p.end.y + Math.cos(progress * 10 + p.phase) * 4;
+          rot = p.endRot;
+          opacity = 0.96;
+        }
+
+        p.node.style.transform = `translate3d(${x}px, ${y - upShift}px, 0) rotate(${rot}deg)`;
+        p.node.style.opacity = String(opacity);
+      });
+    }
+
+    function renderAll() {
+      renderQueued = false;
+      updateActiveByViewport();
+      updateContentScenes();
+      renderStorm(introProgress());
+      renderRuntimeVisuals();
+    }
+
+    function requestRender() {
+      if (renderQueued) return;
+      renderQueued = true;
+      requestAnimationFrame(renderAll);
+    }
+
+    async function initScrollVideo() {
+      try {
+        const response = await fetch('assets/video/intro_2241_alpha_frames/manifest.json', { cache: 'no-cache' });
+        if (response.ok) {
+          const manifest = await response.json();
+          const fromManifest = Number(manifest.frameCount);
+          if (Number.isFinite(fromManifest) && fromManifest > 0) {
+            scrollVideoFrameCount = Math.floor(fromManifest);
+          }
+        }
+      } catch (err) {
+        // fallback to default frameCount
+      }
+
+      setScrollVideoFrame(0);
+      preloadScrollVideoFrames();
+      updateVideoTargetFromScroll();
+      videoCurrentProgress = videoTargetProgress;
+      renderScrollVideoByProgress(videoCurrentProgress);
+      ensureVideoTicker();
+      requestRender();
+    }
+
+    function initStorm() {
+      buildStorm();
+      requestRender();
+    }
+
+    window.addEventListener('resize', () => {
+      measureTargetsOnly();
+      updateVideoTargetFromScroll();
+      ensureVideoTicker();
+      requestRender();
+    });
+
+    const ro = new ResizeObserver(() => {
+      measureTargetsOnly();
+      updateVideoTargetFromScroll();
+      ensureVideoTicker();
+      requestRender();
+    });
+    ro.observe(stormWrap);
+
+    window.addEventListener('scroll', () => {
+      updateVideoTargetFromScroll();
+      ensureVideoTicker();
+      requestRender();
+    }, { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(initStorm).catch(initStorm);
+    } else {
+      initStorm();
+    }
+
+    initRuntimeVisuals();
+    initScrollVideo();
+  </script>
+</body>
+</html>
